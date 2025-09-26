@@ -1,17 +1,16 @@
 ﻿const express = require('express');
-const dotenv = require('dotenv');
-
-dotenv.config();
 const app = express();
+const ticketRoutes = require('./routes/ticketRoutes');
+
 const PORT = process.env.PORT || 3000;
 
+// Middleware
 app.use(express.json());
 
 // Routes
-app.get('/', (req, res) => {
-    res.send('Welcome to Ticket Booking API');
-});
+app.use('/tickets', ticketRoutes);
 
+// Start server
 app.listen(PORT, () => {
-    console.log(\Server running on port \\);
+    console.log(`Server running on port ${PORT}`);
 });
